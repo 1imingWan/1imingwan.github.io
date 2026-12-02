@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PhyEvo-Bench evaluates physical state evolution in predictive and generative world models through State Persistence and Interaction Evolution, with training-free History-Guided State Rectification.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PhyEvo-Bench · Physical State Evolution">
+  <meta property="og:description" content="A benchmark for State Persistence and Interaction Evolution in world models.">
+  <link rel="canonical" href="https://1imingwan.github.io/phyevo/">
+  <meta property="og:url" content="https://1imingwan.github.io/phyevo/">
+  <title>PhyEvo-Bench · Physical State Evolution</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css?v=20261202-10">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<main id="main">
+  <section class="hero" id="top"><div class="container">
+    <p class="project-name">PhyEvo-Bench</p>
+    <h1 class="paper-title"><span class="title-line">Evaluating Physics Evolution Ability of World Models:</span> <span class="title-line">Benchmark, Criteria, and Rectification</span></h1>
+    <div id="authors" hidden></div>
+    <div class="resource-links" aria-label="Project resources">
+      <a class="resource-pill" href="https://huggingface.co/datasets/limingwan/PhyEvo-Bench" target="_blank" rel="noopener noreferrer" data-resource="dataset"><img class="resource-icon" src="assets/huggingface.svg" width="20" height="20" alt="" aria-hidden="true">Dataset</a>
+      <a class="resource-pill" aria-disabled="true" role="link" tabindex="0" data-resource="code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></svg>Code<span class="soon">Soon</span></a>
+    </div>
+  </div></section>
+
+  <section class="section abstract-section" id="abstract"><div class="container reading-width">
+    <h2>Abstract</h2>
+    <div class="abstract-copy">
+      <p>Recent advances in world models have significantly improved their ability to model physical state evolution. Predictive models forecast future physical states from historical observations, and generative models depict evolving states through video generation conditioned on prompts. However, these models often produce physically implausible results with incoherent object states and unrealistic interaction responses, and existing benchmarks are unable to effectively identify these two failure modes.</p>
+      <p>To mitigate this limitation, we introduce <strong>PhyEvo-Bench</strong>, a Physical State Evolution Benchmark that evaluates whether object states evolve in a physically plausible way based on the proposed two key criteria: <strong class="criterion-sp">State Persistence (SP)</strong> and <strong class="criterion-ie">Interaction Evolution (IE)</strong>. SP tests whether objects maintain coherent states across representative motion and occlusion scenarios, while IE tests whether object states respond plausibly to interaction conditions. Pilots on 18 predictive and generative models show that physically implausible states occur frequently, especially after occlusion and at the beginning of interaction.</p>
+      <p>We therefore propose <strong>History-Guided State Rectification (HSR)</strong>, a training-free method that leverages reliable early states to guide the rectification of later implausible states. Extensive experiments demonstrate that PhyEvo-Bench and HSR drive advances in modeling physically plausible state evolution, paving the way for more reliable and physically grounded world modeling.</p>
+    </div>
+  </div></section>
+
+  <section class="section container" id="benchmark">
+    <h2>Benchmark Design</h2>
+    <p class="benchmark-lead">PhyEvo-Bench evaluates <strong>both predictive and generative world models</strong> on <strong>both State Persistence (SP) and Interaction Evolution (IE)</strong>.</p>
+    <dl class="shared-criteria"><div><dt>State Persistence (SP)</dt><dd>Do objects maintain coherent states across representative motion and occlusion scenarios?</dd></div><div><dt>Interaction Evolution (IE)</dt><dd>Do object states respond plausibly to interaction conditions?</dd></div></dl>
+    <figure class="teaser">
+      <button class="zoom-image" type="button" data-zoom="assets/evaluation.webp" data-caption="(a) An example of evaluating a predictive world model under the State Persistence criterion. (b) An example of evaluating a generative world model under the Interaction Evolution criterion. Both model families are evaluated under both criteria." aria-label="Enlarge the evaluation overview"><img src="assets/evaluation.webp" alt="(a) An example of evaluating a predictive world model under the State Persistence criterion. (b) An example of evaluating a generative world model under the Interaction Evolution criterion. Both model families are evaluated under both criteria." width="2400" height="1143" fetchpriority="high"></button>
+      <div class="evaluation-panel-labels"><span>(a) Predictive world models</span><span>(b) Generative world models</span></div>
+      <figcaption>(a) An example of evaluating a predictive world model under the State Persistence criterion. (b) An example of evaluating a generative world model under the Interaction Evolution criterion. Both model families are evaluated under both criteria.</figcaption>
+    </figure>
+    <div class="section-divider"></div>
+    <h2>Benchmark Statistics</h2>
+    <div class="stats" aria-label="Benchmark statistics"><div><strong>18</strong><span>world models evaluated</span></div><div><strong>600</strong><span>predictive video pairs</span></div><div><strong>600</strong><span>generative prompts</span></div><div><strong>2</strong><span>physical evaluation criteria</span></div></div>
+    <figure class="benchmark-figure"><button class="zoom-image" type="button" data-zoom="assets/benchmark.webp" data-caption="Overview of PhyEvo-Bench, with statistics and examples for predictive and generative world models." aria-label="Enlarge benchmark composition"><img src="assets/benchmark.webp" width="2400" height="1326" loading="lazy" alt="PhyEvo-Bench contains 600 shared histories, 1,200 future sequences, 600 annotated violation onsets, and 600 prompts with unspecified outcomes."></button><figcaption>Overview of PhyEvo-Bench, with statistics and examples for predictive and generative world models.</figcaption></figure>
+  </section>
+
+  <section class="section results-section" id="results"><div class="container">
+    <h2>Benchmark Results</h2>
+    <div class="results-controls"><div class="family-tabs" role="group" aria-label="Model family"><button type="button" data-family="predictive" aria-pressed="true">Predictive</button><button type="button" data-family="generative" aria-pressed="false">Generative</button></div><div class="criterion-row"><span class="criterion-label">Criterion</span><div class="criterion-options" role="group" aria-label="Evaluation criterion"><button type="button" data-criterion="sp" aria-pressed="true">State Persistence</button><button type="button" data-criterion="ie" aria-pressed="false">Interaction Evolution</button></div></div></div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Evaluation results; scroll horizontally on smaller screens"><table id="results-table"><caption id="results-caption">Predictive models · State Persistence</caption><thead></thead><tbody></tbody></table></div>
+    <details class="metric-details"><summary>Metrics and evaluation</summary><p class="table-note" id="results-note" data-note aria-live="polite"></p></details>
+  </div></section>
+
+  <section class="section container" id="hsr">
+    <h2>History-Guided State Rectification (HSR)</h2>
+    <p class="method-intro">HSR is a training-free method that leverages reliable early states to guide the rectification of later implausible states.</p>
+    <div id="hsr-results" class="hsr-results">
+      <h3>Quantitative results</h3>
+      <div class="results-controls"><div class="family-tabs" role="group" aria-label="HSR model family"><button type="button" data-family="predictive" aria-pressed="true">Predictive</button><button type="button" data-family="generative" aria-pressed="false">Generative</button></div><div class="criterion-row"><span class="criterion-label">Criterion</span><div class="criterion-options" role="group" aria-label="HSR evaluation criterion"><button type="button" data-criterion="sp" aria-pressed="true">State Persistence</button><button type="button" data-criterion="ie" aria-pressed="false">Interaction Evolution</button></div></div></div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="HSR results; scroll horizontally on smaller screens"><table id="hsr-table"><caption>Predictive models · State Persistence</caption><thead></thead><tbody></tbody></table></div>
+      <p class="hsr-note">Parentheses show the change in the joint SP or IE score, in percentage points.</p>
+      <details class="metric-details"><summary>Metrics and evaluation</summary><p class="table-note" data-note aria-live="polite"></p></details>
+    </div>
+    <h3 class="examples-heading">Rectification examples</h3>
+    <div class="comparison-grid">
+      <div class="example-column"><h3>State Persistence</h3>
+      <article class="comparison"><h4>Trash bin occlusion</h4><div class="comparison-labels"><span>Original</span><span>HSR</span></div><video controls muted loop playsinline preload="metadata" poster="assets/sp-bin.jpg" aria-label="Blue object passing behind a trash bin: original on the left and HSR on the right"><source src="assets/sp-bin.mp4" type="video/mp4"></video></article>
+      <article class="comparison"><h4>Basin occlusion</h4><div class="comparison-labels"><span>Original</span><span>HSR</span></div><video controls muted loop playsinline preload="metadata" poster="assets/sp-basin.jpg" aria-label="Blue ball passing behind a basin: original on the left and HSR on the right"><source src="assets/sp-basin.mp4" type="video/mp4"></video></article>
+      </div>
+      <div class="example-column"><h3>Interaction Evolution</h3>
+      <article class="comparison"><h4>White ball and metal ball</h4><div class="comparison-labels"><span>Original</span><span>HSR</span></div><video controls muted loop playsinline preload="metadata" poster="assets/ie-white-ball.jpg" aria-label="White ball interacting with a metal ball: original on the left and HSR on the right"><source src="assets/ie-white-ball.mp4" type="video/mp4"></video></article>
+      <article class="comparison"><h4>Volleyball and basketball</h4><div class="comparison-labels"><span>Original</span><span>HSR</span></div><video controls muted loop playsinline preload="metadata" poster="assets/ie-volleyball.jpg" aria-label="Volleyball interacting with a basketball: original on the left and HSR on the right"><source src="assets/ie-volleyball.mp4" type="video/mp4"></video></article>
+      </div>
+    </div>
+  </section>
+
+<section class="section citation-section" id="bibtex" aria-labelledby="bibtex-heading"><div class="container">
+  <h2 id="bibtex-heading">BibTeX</h2>
+  <div class="citation-card">
+    <button class="copy-citation" type="button" disabled aria-label="Copy BibTeX citation"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V3H3v13h5"/></svg><span>Copy</span></button>
+    <pre tabindex="0" aria-label="BibTeX citation"><code id="bibtex-code"></code></pre>
+  </div>
+  <span class="copy-status" role="status" aria-live="polite"></span>
+</div></section>
+</main>
+
+<dialog id="image-dialog" aria-label="Enlarged research figure"><form method="dialog"><button class="dialog-close" aria-label="Close enlarged figure">×</button></form><img src="assets/evaluation.webp" alt=""><p></p></dialog>
+<script src="site-config.js?v=20261202-1"></script>
+<script src="results.js"></script>
+<script src="script.js?v=20261202-2"></script>
+</body>
+</html>
