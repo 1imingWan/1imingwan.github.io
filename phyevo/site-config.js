@@ -8,6 +8,6 @@ window.SITE_CONFIG = {
     { name: "Lei Zhang", url: "https://www.leizhang.tk/", affiliation: "Chongqing University", affiliationId: "1", corresponding: true }
   ],
   paperUrl: "",
-  codeUrl: "",
+  codeUrl: "https://github.com/1imingWan/PhyEvo-Bench",
   datasetUrl: "https://huggingface.co/datasets/limingwan/PhyEvo-Bench"
 };
